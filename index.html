@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOIRE &amp; BLADE</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#060608;--ln:rgba(255,255,255,.14);--tx:#f3f3f5;--mu:#9a9aa5;--loy-glow:rgba(255,255,255,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#060608;color:var(--tx);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden;background-image:radial-gradient(900px 500px at 15% -5%,rgba(255,255,255,.07),transparent),radial-gradient(700px 500px at 95% 40%,rgba(255,255,255,.04),transparent);background-attachment:fixed}
+h1,h2,h3,.ser{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.glass{background:rgba(255,255,255,.05);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--ln);border-radius:24px}
+.spot{position:relative;overflow:hidden}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--x,50%) var(--y,0%),rgba(255,255,255,.13),transparent 60%);opacity:0;transition:opacity .3s}
+.spot:hover::after{opacity:1}
+.zoom img{transition:transform .8s}.zoom:hover img{transform:scale(1.07)}
+.vig::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.65));pointer-events:none}
+.view{display:none}.view.on{display:block;animation:vin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{position:relative;overflow:hidden;border-radius:999px;padding:.6rem 1.1rem;font-size:.8rem;font-weight:600;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;white-space:nowrap;transition:all .2s;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.sh::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shm 3.2s infinite}
+@keyframes shm{to{left:130%}}
+.btn.pri{background:#f3f3f5;color:#060608;border-color:#fff}.btn.pri:hover{background:#fff}
+.tab{padding:.48rem .9rem;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--mu);white-space:nowrap;transition:.2s;cursor:pointer;border:1px solid transparent}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.on{background:#f3f3f5;color:#060608;border-color:#fff}
+.chip{padding:.4rem .9rem;border-radius:999px;border:1px solid var(--ln);font-size:.8rem;color:var(--mu);transition:.2s;cursor:pointer}
+.chip.on{background:#f3f3f5;color:#060608;border-color:#f3f3f5}
+.fld{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--ln);border-radius:14px;padding:.7rem .9rem;color:#fff;font-size:.9rem;outline:none}
+.fld:focus{border-color:rgba(255,255,255,.5)}.fld option{background:#111}
+.lbl{display:block;font-size:.75rem;color:var(--mu);margin:.9rem 0 .35rem}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#fab{
+  position:fixed;right:20px;bottom:62px;z-index:40;
+  display:flex;align-items:center;gap:10px;
+  padding:11px 18px;border-radius:999px;
+  background:rgba(16,16,22,.82);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.22);color:#fff;
+  box-shadow:0 16px 40px rgba(0,0,0,.75);
+  cursor:pointer;transition:transform .2s,background .2s,border-color .2s;
+}
+#fab:hover{transform:translateY(-2px);background:rgba(28,28,36,.95);border-color:rgba(255,255,255,.45)}
+#fab .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* Multi-Step Animated Booking Drawer */
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);z-index:100;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);background:rgba(10,10,14,.96);backdrop-filter:blur(28px);border-left:1px solid var(--ln);display:flex;flex-direction:column}
+#drawer.on{transform:none}
+#ov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:.3s}#ov.on{opacity:1;pointer-events:auto}
+.bk-step-anim{animation:stepSlide .35s cubic-bezier(.22,1,.36,1)}
+@keyframes stepSlide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+
+/* Universal High-Z Modal */
+#mod{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#mod.on{display:flex}
+#mod .box{width:min(560px,100%);max-height:92vh;overflow-y:auto;padding:1.6rem;background:rgba(14,14,18,.97)}
+.slot{padding:.52rem 0;text-align:center;border-radius:12px;border:1px solid var(--ln);font-size:.8rem;transition:.15s;cursor:pointer}.slot.on{background:#f3f3f5;color:#060608;font-weight:700;border-color:#fff}
+input[type=range]{width:100%;accent-color:#e8e8ec}
+
+/* 3D Flippable Gift Pass Card */
+.cw{perspective:1100px}
+.card3-wrap{position:relative;aspect-ratio:1.62;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.card3-face{
+  position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;
+  padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 30px 60px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.28);overflow:hidden;
+}
+.card3-face::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.03) 38%,transparent 45%);
+}
+.card3-back{transform:rotateY(180deg)}
+.cert-mat-1500{background:linear-gradient(135deg,#383840 0%,#141418 55%,#27272d 100%);color:#f3f3f5}
+.cert-mat-3000{background:linear-gradient(135deg,#b87333 0%,#4e2a10 55%,#8c5220 100%);color:#fff}
+.cert-mat-5000{background:linear-gradient(135deg,#f5d061 0%,#8a6214 55%,#d4af37 100%);color:#1c1400}
+.cert-mat-10000{background:linear-gradient(135deg,#ffffff 0%,#a1a1aa 48%,#e4e4e7 100%);color:#09090b}
+
+/* TRUE 3D STUDIO IPHONE 17 PRO */
+.phone-stage{perspective:1500px;padding:12px 0}
+.iphone17{
+  width:288px;height:592px;border-radius:50px;position:relative;
+  background:linear-gradient(145deg,#8e8e93 0%,#2c2c2e 24%,#09090b 52%,#48484a 84%,#8e8e93 100%);
+  padding:8px;
+  box-shadow:-28px 36px 72px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 1.5px rgba(255,255,255,.26);
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.iphone17-btn-l1{position:absolute;left:-3px;top:106px;width:3px;height:24px;background:#8e8e93;border-radius:2px 0 0 2px}
+.iphone17-btn-l2{position:absolute;left:-3px;top:148px;width:3px;height:46px;background:#8e8e93;border-radius:2px 0 0 2px}
+.iphone17-btn-l3{position:absolute;left:-3px;top:204px;width:3px;height:46px;background:#8e8e93;border-radius:2px 0 0 2px}
+.iphone17-btn-r1{position:absolute;right:-3px;top:162px;width:3px;height:70px;background:#8e8e93;border-radius:0 2px 2px 0}
+.iphone17-inner{
+  width:100%;height:100%;border-radius:43px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(125% 55% at 15% 0%,rgba(255,255,255,.22),transparent 55%),radial-gradient(100% 55% at 90% 100%,rgba(161,161,170,.22),transparent 55%),#09090d;
+  border:1px solid rgba(255,255,255,.14);
+}
+.iphone17-inner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.03) 36%,transparent 41%);
+}
+.scr-anim{animation:scrPop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes scrPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+.loy-stage{position:relative;transition:box-shadow .5s ease,border-color .5s ease;box-shadow:0 25px 80px -20px var(--loy-glow)}
+.tier-pop{animation:tierPop .42s cubic-bezier(.22,1,.36,1)}
+@keyframes tierPop{from{opacity:.65;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+
+.mini-map{
+  background:radial-gradient(circle at 52% 48%,rgba(255,255,255,.16),transparent 42%),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px),#121217;
+  background-size:100% 100%,22px 22px,22px 22px,100% 100%;
+}
+.metro-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:0}
+.no-sb::-webkit-scrollbar{display:none}.no-sb{-ms-overflow-style:none;scrollbar-width:none}
+#drawer > div:last-child { padding-bottom: 56px; }
+a[href*="netlify.com"],
+div[id*="netlify"],
+iframe[src*="netlify"],
+[data-netlify-deploy-id] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+</style>
+</head>
+<body>
+
+<header class="fixed top-3 left-0 right-0 z-50 px-3">
+ <nav class="glass max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2" style="border-radius:999px">
+  <div class="flex items-center gap-2.5 shrink-0">
+   <div class="text-xs flex border border-white/15 rounded-full overflow-hidden">
+    <button type="button" id="lr" class="px-2.5 py-1 font-semibold cursor-pointer" onclick="setL('ru')">RU</button>
+    <button type="button" id="le" class="px-2.5 py-1 font-semibold cursor-pointer" onclick="setL('en')">EN</button>
+   </div>
+   <button type="button" onclick="go(0)" class="ser text-sm font-bold tracking-wide hover:opacity-80 transition cursor-pointer bg-transparent border-0 text-white">NOIRE &amp; BLADE</button>
+  </div>
+
+  <!-- Desktop Navigation Tabs -->
+  <div id="tabs" class="hidden md:flex items-center gap-1"></div>
+
+  <div class="flex gap-2 shrink-0">
+   <button type="button" class="btn sh hidden sm:block" onclick="openCert()" data-i="cert"></button>
+   <button type="button" class="btn sh pri" onclick="openBook()" data-i="book"></button>
+  </div>
+ </nav>
+
+ <!-- Mobile Navigation Tabs Bar (Always visible & scrollable on phones/tablets) -->
+ <div id="mtabs" class="md:hidden max-w-6xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto no-sb px-1"></div>
+</header>
+
+<main class="pt-28 md:pt-24 pb-24 max-w-7xl mx-auto px-4">
+ <section id="v0" class="view on"></section>
+ <section id="v1" class="view"></section>
+ <section id="v2" class="view"></section>
+ <section id="v3" class="view"></section>
+ <section id="v4" class="view"></section>
+</main>
+
+<footer class="border-t border-white/10 bg-[#08080b] pt-12 pb-10 text-xs text-[#9a9aa5]">
+ <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+  <div class="space-y-2.5">
+   <button type="button" onclick="go(0)" class="ser text-base text-white font-bold bg-transparent border-0 p-0 cursor-pointer">NOIRE &amp; BLADE</button>
+   <p id="footSub" class="leading-relaxed"></p>
+   <div class="text-white font-semibold pt-1">+7 (495) 100-10-00</div>
+   <div id="footAddr"></div>
+  </div>
+  <div class="space-y-2" id="footNav1"></div>
+  <div class="space-y-2" id="footNav2"></div>
+  <div class="space-y-3" id="footLegal"></div>
+ </div>
+ <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#7a7a85]" id="footBottom"></div>
+</footer>
+
+<button type="button" id="fab" onclick="openBook()" aria-label="Online booking">
+ <span class="dot"></span>
+ <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+ <span class="text-xs font-bold tracking-wide" data-i="book">Записаться</span>
+ <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-white/10 text-white/80">24/7</span>
+</button>
+
+<div id="ov" onclick="closeBook()"></div>
+<aside id="drawer" aria-label="Booking"></aside>
+<div id="mod" onclick="if(event.target===this)closeMod()"><div class="box glass" id="modbox"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let L=localStorage.getItem('nb_lang')||'ru';
+const RATE=95;
+const fmt=n=>L==='en'?'$'+Math.round(n/RATE).toLocaleString('en-US'):Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₽';
+
+const D={
+ cert:['Сертификат','Gift card'],book:['Записаться','Book now'],
+ s1:['Статус','Status'],s2:['Метро','Metro'],s3:['Магазин баллов','Points shop'],
+ t0:['Главная и прайс','Home & prices'],t1:['Лояльность','Loyalty'],t2:['Магазин','Shop'],t3:['Франшиза','Franchise'],t4:['Работа','Careers'],
+ footSub:['Федеральная сеть мужских парикмахерских с программой кэшбэка до 100% и единым стандартом сервиса.','Federal men’s barbershop network with up to 100% cashback and a unified service standard.'],
+ footAddr:['Центральный офис: Москва, Пресненская наб., 12','HQ: 12 Presnenskaya Emb., Moscow'],
+ fab:['ОНЛАЙН ЗАПИСЬ • 24/7 • ','ONLINE BOOKING • 24/7 • '],
+ guar:['Не понравится — переделаем бесплатно или вернём 100% оплаты','Not happy? We redo it for free or refund 100%'],
+ rate:['рейтинг по 12 400 отзывам','from 12,400 reviews'],
+ grades:['Барбер|Топ-барбер|Эксперт|Премиум','Barber|Top barber|Expert|Premium'],
+ gtip:['Грейд — уровень мастера: Барбер — опыт от года, Топ-барбер — от 3 лет и призёр чемпионатов, Эксперт — наставник и преподаватель, Премиум — арт-директор сети.','Grade is the master’s level: Barber has 1+ year, Top barber 3+ years and contest wins, Expert mentors the team, Premium is the network’s art director.'],
+ price:['Прайс-лист','Price list'],
+ c0:['Основные услуги','Core services'],c1:['Борода и бритьё','Beard & shave'],c2:['Комплексные сеты','Combo sets'],
+ cd0:['Стрижки, которые держат форму до следующего визита.','Cuts that hold shape until your next visit.'],
+ cd1:['Горячее полотенце, опасная бритва, чёткий контур.','Hot towel, straight razor, sharp lines.'],
+ cd2:['Стрижка, борода и уход за один визит со скидкой.','Cut, beard and care in one visit, discounted.'],
+ certH:['Подарочный сертификат','Gift certificate'],certP:['Выберите номинал и материал карты — нажмите на визитку, чтобы повернуть её обратной стороной.','Pick an amount & finish — click the card to flip it over.'],certB:['Оформить сертификат','Get certificate'],
+ brH:['Филиалы и интерьеры','Branches & interiors'],brS:['Метро или улица','Metro or street'],all:['Все','All'],hrs:['10:00 – 22:00','10:00 – 22:00'],
+ interior:['Интерьер','Interior'],
+ city:['Москва|Санкт-Петербург|Казань|Минск|Дубай','Moscow|Saint Petersburg|Kazan|Minsk|Dubai'],
+ loyH:['Кэшбэк баллами за каждый визит','Cashback points for every visit'],
+ loySub:['Нажмите на любой уровень — интерфейс и бонусы подстроятся под ваш статус.','Select any tier — the interface and rewards adapt live to your status.'],
+ lv:['Старт|Бронза|Серебро|Золото|Платина','Start|Bronze|Silver|Gold|Platinum'],
+ calcH:['Калькулятор годовой выгоды','Yearly benefit calculator'],visits:['Визитов в год','Visits per year'],pct:['Кэшбэк, %','Cashback, %'],
+ back:['Вернётся баллами за год (средний чек 2 200 ₽)','Returned in points per year (avg check $23)'],
+ appH:['Приложение в действии','App in action'],
+ appSub:['Одно приложение для записи в барбершоп, отслеживания баланса и полезных покупок.','One app to book your barber, track cashback balance, and redeem grooming rewards.'],
+ shopH:['Фирменная косметика NOIRE & BLADE','NOIRE & BLADE signature cosmetics'],hit:['ХИТ','HIT'],new:['NEW','NEW'],
+ frH:['Франшиза NOIRE & BLADE','NOIRE & BLADE franchise'],cmp:['По франшизе NOIRE & BLADE|Самостоятельно с нуля','With NOIRE & BLADE franchise|On your own from scratch'],
+ frm:['Получить финмодель','Get the financial model'],name:['Имя','Name'],email:['E-mail','E-mail'],send:['Отправить','Send'],
+ jobH:['Работа и тайный покупатель','Careers & mystery guest'],apply:['Откликнуться','Apply'],
+ phone:['Телефон','Phone'],branch:['Филиал','Branch'],svc:['Услуга','Service'],mst:['Выберите мастера','Choose your barber'],date:['Дата','Date'],time:['Время','Time'],
+ conf:['Подтвердить запись','Confirm booking'],done:['Запись подтверждена','Booking confirmed'],close:['Закрыть','Close'],
+ ok:['Готово. Мы сохранили вашу заявку.','Done. Your request has been saved.'],pay:['Оформить сертификат','Issue certificate'],
+ consentText:['Согласен с условиями <a href="#" onclick="event.preventDefault();openDoc(\'privacy\')" class="underline text-white">политики конфиденциальности</a> и <a href="#" onclick="event.preventDefault();openDoc(\'pdn\')" class="underline text-white">обработкой персональных данных</a>','I agree to the <a href="#" onclick="event.preventDefault();openDoc(\'privacy\')" class="underline text-white">Privacy Policy</a> and <a href="#" onclick="event.preventDefault();openDoc(\'pdn\')" class="underline text-white">Personal Data Processing</a>']
+};
+const t=k=>D[k][L==='en'?1:0];
+const ts=k=>t(k).split('|');
+
+const ic={
+ x:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ l:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+ r:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+ star:'<svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7L18.2 22 12 18l-6.2 4 1.5-7.7L2 9.6 9 9z"/></svg>',
+ q:'<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>',
+ ok:'<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
+ ph:'<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>',
+ eye:'<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+ flip:'<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>',
+ cal:'<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
+};
+
+const U=(id,w=1200)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+const im=(id,c='')=>`<img src="${U(id)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover ${c}" onerror="this.remove()">`;
+
+const P={
+ b1:'photo-1503951914875-452162b0f3f1',
+ b2:'photo-1585747860715-2ba37e788b70',
+ b3:'photo-1621605815971-fbc98d665033',
+ b4:'photo-1599351431202-1e0f0137899a',
+ b5:'photo-1532710093739-9470acff878f',
+ b6:'photo-1556742049-0cfed4f6a45d',
+ b7:'photo-1512690459411-b9245aed614b',
+ b8:'photo-1622286342621-4bd786c2447c',
+ m1:'photo-1534308143481-c55f00be8bd7',
+ m2:'photo-1507003211169-0a1dd7228f2d',
+ m3:'photo-1500648767791-00dcc994a43e',
+ m4:'photo-1519085360753-af0119f7cbe7',
+ m5:'photo-1506794778202-cad84cf45f1d',
+ m6:'photo-1513956589380-bad6acb9b9d4',
+ m7:'photo-1492562080023-ab3db95bfbce',
+ m8:'photo-1522075469751-3a6694fb2f61',
+ p_paste:'photo-1620916566398-39f1143ab7be',
+ p_clay:'photo-1611930022073-b7a4ba5fcccd',
+ p_oil:'photo-1608571423902-eed4a5ad8108',
+ p_spray:'photo-1594035910387-fea47794261f',
+ p_pomade:'photo-1556228578-8c89e6adf883',
+ p_shampoo:'photo-1556228720-195a672e8a03'
+};
+
+const SV=[
+ [['Мужская стрижка','Men’s haircut',1500],['Стрижка машинкой','Clipper cut',1100],['Стрижка + укладка','Cut & styling',1800],['Детская стрижка','Kids’ haircut',1100],['Камуфляж седины','Grey camouflage',1300]],
+ [['Оформление бороды','Beard trim',1100],['Королевское бритьё','Royal shave',1500],['Бритьё головы','Head shave',1300],['Окантовка','Edge-up',700]],
+ [['Стрижка + борода','Cut + beard',2400],['Отец + сын','Father & son',2400],['Полный уход (Стрижка + Борода + Black Mask)','Full care (Cut + Beard + Facial)',3200]]];
+const SVIMG=[P.b3,P.b4,P.b2];
+const MUL=[1,1.2,1.35,1.5];
+
+const BR=[
+ {c:'0',m:['Тверская','Tverskaya'],mc:'#27ae60',a:['Тверская ул., 12','12 Tverskaya St'],p:'+7 495 100-10-01',imgs:[P.b1,P.b2,P.b5,P.b8],caps:[['Главный зал · 6 кресел','Main Lounge · 6 Chairs'],['Лаунж-зона и винил','Vinyl & Espresso Lounge'],['Рабочая станция и свет','Barber Station & Lighting'],['Зона мойки и ухода','Wash & Grooming Zone']],desc:['Флагманский зал на 6 кресел, панорамные окна, зона ожидания с винилом и эспрессо-баром.','Flagship 6-chair lounge, panoramic windows, vinyl waiting zone & espresso bar.']},
+ {c:'0',m:['Китай-город','Kitay-gorod'],mc:'#8e44ad',a:['Маросейка, 7','7 Maroseyka St'],p:'+7 495 100-10-02',imgs:[P.b5,P.b7,P.b2,P.b4],caps:[['Зеркала и кирпичные своды','Mirrors & Brick Vaults'],['Инструмент и стайлинг','Tools & Styling Bar'],['Приватный зал','Private Lounge'],['Кабинет королевского бритья','Royal Shave Suite']],desc:['Исторический особняк в центре, кирпичные своды, приватный кабинет для королевского бритья.','Historic downtown building, brick vaults, private room for royal straight-razor shaves.']},
+ {c:'1',m:['Невский проспект','Nevsky Prospekt'],mc:'#2980b9',a:['Невский пр., 28','28 Nevsky Ave'],p:'+7 812 200-20-01',imgs:[P.b2,P.b8,P.b1,P.b5],caps:[['Зал с видом на Невский','Hall Overlooking Nevsky'],['Кресла с анатомической поддержкой','Ergonomic Styling Chairs'],['Зона ожидания гостей','Guest Waiting Area'],['Витрина косметики','Signature Retail Wall']],desc:['Просторный зал с видом на Невский, авторское освещение для точной геометрии стрижек.','Spacious hall overlooking Nevsky Ave, bespoke lighting for precision geometry.']},
+ {c:'1',m:['Петроградская','Petrogradskaya'],mc:'#2980b9',a:['Большой пр. П.С., 45','45 Bolshoy Ave P.S.'],p:'+7 812 200-20-02',imgs:[P.b8,P.b1,P.b7,P.b2],caps:[['Камерный зал П.С.','Intimate Lounge P.S.'],['Рабочая линия','Barber Line'],['Детали интерьера','Interior Details'],['Вечерняя подсветка','Evening Ambiance']],desc:['Камерный барбершоп на Петроградской стороне с собственной парковкой во дворе.','Intimate barbershop on Petrogradskaya side with private courtyard parking.']},
+ {c:'2',m:['Кремлёвская','Kremlyovskaya'],mc:'#e74c3c',a:['ул. Баумана, 19','19 Bauman St'],p:'+7 843 300-30-01',imgs:[P.b7,P.b5,P.b1,P.b2],caps:[['Центральный зал Казани','Central Kazan Hall'],['5 рабочих кресел','5 Barber Stations'],['Кофе-бар для гостей','Complimentary Coffee Bar'],['Вечерний свет','Evening Lighting']],desc:['Центральный филиал Казани в двух минутах от Кремля, 5 кресел и барная стойка.','Central Kazan lounge two minutes from the Kremlin, 5 chairs & refreshment bar.']},
+ {c:'2',m:['Площадь Тукая','Tukay Square'],mc:'#e74c3c',a:['ул. Пушкина, 8','8 Pushkin St'],p:'+7 843 300-30-02',imgs:[P.b1,P.b8,P.b2,P.b5],caps:[['Стекло и шлифованный титан','Glass & Brushed Titanium'],['Минималистичная линия кресел','Minimalist Chair Line'],['Лаунж-зона','Lounge Zone'],['Зеркальная галерея','Mirror Gallery']],desc:['Современный минималистичный интерьер в стиле тёмного стекла и титана.','Modern minimalist interior styled in dark glass and brushed titanium.']},
+ {c:'3',m:['Немига','Nemiga'],mc:'#e74c3c',a:['пр. Независимости, 22','22 Nezavisimosti Ave'],p:'+375 17 400-40-01',imgs:[P.b2,P.b5,P.b8,P.b1],caps:[['Главный зал Минска','Main Minsk Lounge'],['Отдельная VIP-комната','Private VIP Suite'],['Зона стайлинга','Styling Zone'],['Ресепшен и бар','Reception & Bar']],desc:['Главный барбершоп Минска на проспекте Независимости с отдельной VIP-комнатой.','Main Minsk barbershop on Nezavisimosti Ave featuring a private VIP suite.']},
+ {c:'3',m:['Октябрьская','Oktyabrskaya'],mc:'#2980b9',a:['ул. Ленина, 5','5 Lenin St'],p:'+375 17 400-40-02',imgs:[P.b8,P.b7,P.b1,P.b2],caps:[['Уютный зал в центре','Cozy Central Hall'],['Витрина NOIRE LAB','NOIRE LAB Display'],['Рабочие кресла','Barber Chairs'],['Зона отдыха','Rest Area']],desc:['Уютный зал в центре Минска, полная линейка фирменного стайлинга в наличии.','Cozy lounge in central Minsk with the full signature styling line in stock.']},
+ {c:'4',m:['Burj Khalifa / Dubai Mall','Burj Khalifa / Dubai Mall'],mc:'#e74c3c',a:['Downtown, Sheikh Mohammed bin Rashid Blvd','Downtown, Sheikh Mohammed bin Rashid Blvd'],p:'+971 4 500-50-01',imgs:[P.b5,P.b2,P.b1,P.b8],caps:[['Панорамный зал Downtown','Panoramic Downtown Hall'],['Лаунж с видом на небоскрёбы','Skyline View Lounge'],['VIP-кресла','VIP Barber Chairs'],['Зона ухода за лицом','Facial Care Suite']],desc:['Премиальный лаунж в Downtown Dubai с видом на небоскрёбы и русскоговорящими топ-барберами.','Premium lounge in Downtown Dubai with skyline views and bilingual top barbers.']},
+ {c:'4',m:['Business Bay','Business Bay'],mc:'#e74c3c',a:['Marasi Drive, 14','14 Marasi Drive'],p:'+971 4 500-50-02',imgs:[P.b1,P.b2,P.b7,P.b5],caps:[['Клубный зал Business Bay','Business Bay Club Lounge'],['Индивидуальные кабины','Private Grooming Booths'],['Инструмент и уход','Tools & Grooming'],['Набережная Marasi Drive','Marasi Drive Waterfront']],desc:['Клубный формат на набережной Business Bay, индивидуальные кабины и уход за лицом.','Club-format lounge on Business Bay waterfront with private booths & facial care.']}
+];
+
+const CITY_MASTERS={
+ '0':[
+  {ru:'Артём Громов',en:'Artem Gromov',expRu:'Опыт 4 года · Фейды',expEn:'4 yrs exp · Fades',rt:'4.98',revRu:'184 отзыва',revEn:'184 reviews',img:P.m1},
+  {ru:'Руслан Сафин',en:'Ruslan Safin',expRu:'Опыт 6 лет · Классика',expEn:'6 yrs exp · Classic',rt:'4.99',revRu:'260 отзывов',revEn:'260 reviews',img:P.m2},
+  {ru:'Дамир Алиев',en:'Damir Aliev',expRu:'Опыт 7 лет · Борода',expEn:'7 yrs exp · Beard',rt:'5.00',revRu:'312 отзывов',revEn:'312 reviews',img:P.m3},
+  {ru:'Илья Соколов',en:'Ilya Sokolov',expRu:'Арт-директор · 9 лет',expEn:'Art Director · 9 yrs',rt:'5.00',revRu:'410 отзывов',revEn:'410 reviews',img:P.m4}
+ ],
+ '1':[
+  {ru:'Никита Орлов',en:'Nikita Orlov',expRu:'Опыт 3 года · Кроп и фейд',expEn:'3 yrs exp · Crop & Fade',rt:'4.97',revRu:'142 отзыва',revEn:'142 reviews',img:P.m5},
+  {ru:'Павел Морозов',en:'Pavel Morozov',expRu:'Опыт 5 лет · Ножницы',expEn:'5 yrs exp · Scissor Cut',rt:'4.99',revRu:'215 отзывов',revEn:'215 reviews',img:P.m6},
+  {ru:'Егор Волков',en:'Egor Volkov',expRu:'Опыт 7 лет · Опасная бритва',expEn:'7 yrs exp · Straight Razor',rt:'5.00',revRu:'290 отзывов',revEn:'290 reviews',img:P.m7},
+  {ru:'Максим Белов',en:'Maxim Belov',expRu:'Бренд-барбер СПб · 8 лет',expEn:'SPb Brand Barber · 8 yrs',rt:'5.00',revRu:'365 отзывов',revEn:'365 reviews',img:P.m8}
+ ],
+ '2':[
+  {ru:'Тимур Галеев',en:'Timur Galeev',expRu:'Опыт 4 года · Skin Fade',expEn:'4 yrs exp · Skin Fade',rt:'4.98',revRu:'170 отзывов',revEn:'170 reviews',img:P.m3},
+  {ru:'Айрат Закиров',en:'Ayrat Zakirov',expRu:'Опыт 5 лет · Борода и уход',expEn:'5 yrs exp · Beard Care',rt:'4.99',revRu:'204 отзыва',revEn:'204 reviews',img:P.m1},
+  {ru:'Камиль Хасанов',en:'Kamil Khasanov',expRu:'Опыт 6 лет · Классика',expEn:'6 yrs exp · Classic',rt:'5.00',revRu:'278 отзывов',revEn:'278 reviews',img:P.m5},
+  {ru:'Марат Садыков',en:'Marat Sadykov',expRu:'Шеф-барбер Казани · 8 лет',expEn:'Kazan Head Barber · 8 yrs',rt:'5.00',revRu:'340 отзывов',revEn:'340 reviews',img:P.m2}
+ ],
+ '3':[
+  {ru:'Денис Ковалёв',en:'Denis Kovalev',expRu:'Опыт 4 года · Текстура',expEn:'4 yrs exp · Texture',rt:'4.97',revRu:'156 отзывов',revEn:'156 reviews',img:P.m6},
+  {ru:'Андрей Новик',en:'Andrey Novik',expRu:'Опыт 5 лет · Моделирование',expEn:'5 yrs exp · Sculpting',rt:'4.98',revRu:'198 отзывов',revEn:'198 reviews',img:P.m7},
+  {ru:'Владислав Жук',en:'Vladislav Zhuk',expRu:'Опыт 7 лет · Королевское бритьё',expEn:'7 yrs exp · Royal Shave',rt:'4.99',revRu:'254 отзыва',revEn:'254 reviews',img:P.m4},
+  {ru:'Олег Савицкий',en:'Oleg Savitsky',expRu:'Арт-директор Минска · 9 лет',expEn:'Minsk Art Director · 9 yrs',rt:'5.00',revRu:'330 отзывов',revEn:'330 reviews',img:P.m8}
+ ],
+ '4':[
+  {ru:'Тарик Аль-Мансур',en:'Tariq Al-Mansoor',expRu:'Опыт 5 лет · VIP-груминг',expEn:'5 yrs exp · VIP Grooming',rt:'4.99',revRu:'210 отзывов',revEn:'210 reviews',img:P.m3},
+  {ru:'Карим Хаддад',en:'Karim Haddad',expRu:'Опыт 6 лет · Борода и контур',expEn:'6 yrs exp · Beard Line',rt:'4.99',revRu:'245 отзывов',revEn:'245 reviews',img:P.m7},
+  {ru:'Даниил Романов',en:'Daniil Romanov',expRu:'Опыт 7 лет · Русскоязычный мастер',expEn:'7 yrs exp · Bilingual Master',rt:'5.00',revRu:'318 отзывов',revEn:'318 reviews',img:P.m1},
+  {ru:'Рамиль Каримов',en:'Ramil Karimov',expRu:'Арт-директор Dubai · 10 лет',expEn:'Dubai Art Director · 10 yrs',rt:'5.00',revRu:'425 отзывов',revEn:'425 reviews',img:P.m4}
+ ]
+};
+
+const CERT_TIERS=[
+ {val:1500,cls:'cert-mat-1500',tierRu:'CLASSIC GRAPHITE',tierEn:'CLASSIC GRAPHITE',perkRu:'Стрижка машинкой или оформление бороды',perkEn:'Clipper cut or beard sculpting'},
+ {val:3000,cls:'cert-mat-3000',tierRu:'BRONZE PASS',tierEn:'BRONZE PASS',perkRu:'Мужская стрижка + укладка стайлингом',perkEn:'Signature haircut + styling'},
+ {val:5000,cls:'cert-mat-5000',tierRu:'GOLD EDITION',tierEn:'GOLD EDITION',perkRu:'Комплекс стрижка + борода + уход',perkEn:'Full cut + beard + facial combo'},
+ {val:10000,cls:'cert-mat-10000',tierRu:'PLATINUM VIP PASS',tierEn:'PLATINUM VIP PASS',perkRu:'Безлимитный депозит + набор косметики',perkEn:'VIP deposit + signature grooming kit'}
+];
+
+const LOY_TIERS=[
+ {bg:'linear-gradient(145deg,#323238,#141418)',tx:'#ffffff',glow:'rgba(161,161,170,0.28)',pct:50,tagRu:'Базовый · Бесплатно',tagEn:'Base · Free',perkRu:'50% возврат баллами с первого визита и до 20% оплаты косметики',perkEn:'50% points back from visit 1 & up to 20% off grooming products'},
+ {bg:'linear-gradient(145deg,#b87333,#5c3114)',tx:'#ffffff',glow:'rgba(184,115,51,0.42)',pct:60,tagRu:'От 3 визитов',tagEn:'3+ Visits',perkRu:'60% кэшбэк баллами + бесплатный горячий компресс и стайлинг',perkEn:'60% points cashback + complimentary hot towel & styling'},
+ {bg:'linear-gradient(145deg,#e4e4e7,#8f9097)',tx:'#09090b',glow:'rgba(228,228,231,0.38)',pct:70,tagRu:'От 6 визитов',tagEn:'6+ Visits',perkRu:'70% кэшбэк без подписки + приоритетная запись в выходные дни',perkEn:'70% cashback with no subscription + weekend priority slots'},
+ {bg:'linear-gradient(145deg,#f5d061,#9a6b12)',tx:'#1c1400',glow:'rgba(245,208,97,0.45)',pct:80,tagRu:'Клубный статус',tagEn:'Club Tier',perkRu:'80% возврат баллами + уход для лица Black Mask в подарок',perkEn:'80% points return + complimentary Black Mask facial care'},
+ {bg:'linear-gradient(145deg,#ffffff,#b9bcc4)',tx:'#09090b',glow:'rgba(255,255,255,0.45)',pct:100,tagRu:'VIP-привилегия',tagEn:'VIP Privilege',perkRu:'100% кэшбэк стоимости визита + персональный консьерж сети',perkEn:'100% visit value returned in points + dedicated network concierge'}
+];
+
+const PR=[
+ ['Матовая паста Nero','Nero matte paste','50 мл','50 ml',1490,'new',P.p_paste],
+ ['Глина сильной фиксации','Strong hold clay','100 мл','100 ml',1690,'hit',P.p_clay],
+ ['Масло для бороды Blade','Blade beard oil','30 мл','30 ml',1290,'hit',P.p_oil],
+ ['Морская соль-спрей','Sea salt mist spray','200 мл','200 ml',1190,'new',P.p_spray],
+ ['Помада Glass','Glass pomade','75 мл','75 ml',1390,'',P.p_pomade],
+ ['Шампунь Charcoal','Charcoal detox shampoo','250 мл','250 ml',1090,'',P.p_shampoo]
+];
+
+const CODES=[
+ {c:'RU',d:'+7',f:'<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="4.3" fill="#fff"/><rect y="4.3" width="18" height="4.4" fill="#0039A6"/><rect y="8.7" width="18" height="4.3" fill="#D52B1E"/></svg>'},
+ {c:'KZ',d:'+7',f:'<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="13" fill="#00AFCA"/><circle cx="9" cy="6.5" r="2.6" fill="#FEC50C"/></svg>'},
+ {c:'KG',d:'+996',f:'<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="13" fill="#E8112D"/><circle cx="9" cy="6.5" r="2.8" fill="#FFEF00"/></svg>'},
+ {c:'BY',d:'+375',f:'<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="8.5" fill="#D22730"/><rect y="8.5" width="18" height="4.5" fill="#009739"/></svg>'},
+ {c:'UZ',d:'+998',f:'<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="4.3" fill="#0099B5"/><rect y="4.3" width="18" height="4.4" fill="#fff"/><rect y="8.7" width="18" height="4.3" fill="#1EB53A"/></svg>'},
+ {c:'AE',d:'+971',f:'<svg width="18" height="13" viewBox="0 0 18 13"><rect width="18" height="4.3" fill="#00732F"/><rect y="4.3" width="18" height="4.4" fill="#fff"/><rect y="8.7" width="18" height="4.3" fill="#000"/><rect width="4.5" height="13" fill="#FF0000"/></svg>'}
+];
+
+function phoneFieldHTML(uid='ph',required=true){
+ return `
+  <div class="relative" id="wrap-${uid}">
+   <div class="flex gap-2">
+    <button type="button" onclick="toggleFlagMenu('${uid}')" class="glass px-3 rounded-2xl border border-white/15 flex items-center gap-2 shrink-0 hover:bg-white/10 transition cursor-pointer">
+     <span id="flag-${uid}">${CODES[0].f}</span>
+     <span id="code-${uid}" class="text-xs font-bold text-white">${CODES[0].c} ${CODES[0].d}</span>
+     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <input class="fld" id="inp-${uid}" inputmode="tel" placeholder="(999) 000-00-00" ${required?'required':''} oninput="if(window.onPhoneInput)onPhoneInput('${uid}',this.value)">
+   </div>
+   <div id="menu-${uid}" class="hidden absolute left-0 mt-1.5 w-44 rounded-2xl border border-white/15 bg-[#121216] shadow-2xl p-1.5 z-30 space-y-1">
+    ${CODES.map((c,idx)=>`
+     <button type="button" onclick="pickFlag('${uid}',${idx})" class="w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center gap-2.5 hover:bg-white/10 transition cursor-pointer">
+      ${c.f}<span class="font-bold text-white">${c.c}</span><span class="text-[#9a9aa5] ml-auto">${c.d}</span>
+     </button>
+    `).join('')}
+   </div>
+  </div>`;
+}
+function toggleFlagMenu(uid){const m=document.getElementById(`menu-${uid}`);if(m)m.classList.toggle('hidden')}
+function pickFlag(uid,idx){
+ const c=CODES[idx];
+ const f=document.getElementById(`flag-${uid}`);
+ const cd=document.getElementById(`code-${uid}`);
+ const m=document.getElementById(`menu-${uid}`);
+ if(f)f.innerHTML=c.f;
+ if(cd)cd.textContent=`${c.c} ${c.d}`;
+ if(m)m.classList.add('hidden');
+ if(uid==='bk')bk.code=idx;
+}
+function onPhoneInput(uid,val){if(uid==='bk')bk.ph=val}
+
+function metroBadge(color='#e74c3c'){return `<span class="metro-badge" style="background:${color}">М</span>`}
+
+let view=0,sl=0,cat=0,grade=0,city=-1,q='',cv=5000,certFlipped=false,certFormat='digital',visits=12,cpct=70,scr=0,slT;
+let brPhotoIdx=BR.map(()=>0);
+let modalBrIdx=0,modalPhotoIdx=0;
+let bk={step:1,b:0,s:0,m:0,d:0,tm:'16:00',name:'',ph:'',email:'',code:0,note:'',done:false};
+
+function tabs(){
+ const html=[0,1,2,3,4].map(i=>`<button type="button" class="tab ${i===view?'on':''}" onclick="go(${i})">${t('t'+i)}</button>`).join('');
+ const dt=$('#tabs'); if(dt) dt.innerHTML=html;
+ const mt=$('#mtabs'); if(mt) mt.innerHTML=html;
+}
+
+function go(i){
+ view=i;
+ [0,1,2,3,4].forEach(j=>{
+  const el=document.getElementById('v'+j);
+  if(el){
+   if(j===i){el.classList.add('on');el.style.display='block';}
+   else{el.classList.remove('on');el.style.display='none';}
+  }
+ });
+ tabs();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function hero(){
+ const S=[[P.b1,['Стрижка как ритуал','The haircut as a ritual'],['Тихие залы, точные руки, мужской разговор.','Quiet rooms, precise hands, real conversation.']],[P.b2,['Пять городов — один стандарт','Five cities, one standard'],['Одинаковое качество на Тверской и в Дубае.','The same quality on Tverskaya and in Dubai.']],[P.b4,['Борода без компромиссов','Beard without compromise'],['Горячее полотенце и опасная бритва.','Hot towel and straight razor.']]];
+ const i=L==='en'?1:0,s=S[sl];
+ return `<div class="relative rounded-[28px] overflow-hidden min-h-[520px] flex items-end vig" style="background:#101014">${im(s[0])}
+ <div class="absolute inset-0 z-[2]" style="background:linear-gradient(90deg,rgba(6,6,8,.95),rgba(6,6,8,.55) 55%,transparent)"></div>
+ <div class="relative z-[3] p-6 md:p-12 max-w-2xl"><div class="flex items-center gap-2 text-sm mb-4">${ic.star}<b>4.96</b><span class="text-[#9a9aa5]">${t('rate')}</span></div>
+ <h1 class="text-4xl md:text-6xl leading-tight mb-4">${s[1][i]}</h1><p class="text-[#c8c8d0] mb-6">${s[2][i]}</p>
+ <div class="glass px-4 py-3 text-sm mb-6 inline-block" style="border-radius:16px">${t('guar')}</div><br>
+ <button type="button" class="btn pri sh" onclick="openBook()">${t('book')}</button></div>
+ <div class="absolute z-[4] bottom-6 right-6 flex items-center gap-3"><div class="flex gap-1.5">${S.map((_,j)=>`<button type="button" onclick="slide(${j})" aria-label="${j+1}" class="h-[3px] rounded cursor-pointer ${j===sl?'bg-white w-10':'bg-white/30 w-6'}"></button>`).join('')}</div>
+ <button type="button" class="btn" onclick="slide(sl-1)" aria-label="prev">${ic.l}</button><button type="button" class="btn" onclick="slide(sl+1)" aria-label="next">${ic.r}</button></div></div>`}
+function slide(n){sl=(n+3)%3;rHome();clearInterval(slT);slT=setInterval(()=>{sl=(sl+1)%3;rHome()},7000)}
+
+function price(){
+ const g=ts('grades'),i=L==='en'?1:0;
+ return `<div class="grid lg:grid-cols-5 gap-5 mt-10"><div class="glass spot zoom lg:col-span-2 relative min-h-[360px] flex items-end vig">${im(SVIMG[cat])}<div class="absolute inset-0 z-[2]" style="background:linear-gradient(0deg,rgba(6,6,8,.92),transparent 65%)"></div><div class="relative z-[3] p-6"><h2 class="text-3xl mb-2">${t('c'+cat)}</h2><p class="text-[#c8c8d0] text-sm mb-4">${t('cd'+cat)}</p><button type="button" class="btn pri" onclick="openBook(${cat})">${t('book')}</button></div></div>
+ <div class="glass lg:col-span-3 p-5 md:p-7"><div class="flex flex-wrap gap-2 mb-5">${[0,1,2].map(c=>`<button type="button" class="chip ${c===cat?'on':''}" onclick="cat=${c};rHome()">${t('c'+c)}</button>`).join('')}</div>
+ <div class="flex items-center gap-2 mb-4 flex-wrap">${g.map((n,j)=>`<button type="button" class="chip ${j===grade?'on':''}" onclick="grade=${j};rHome()">${n}</button>`).join('')}
+ <span class="relative group"><button type="button" class="text-[#9a9aa5] cursor-pointer" aria-label="?">${ic.q}</button><span class="hidden group-hover:block group-focus-within:block absolute z-10 right-0 top-6 w-64 glass p-3 text-xs" style="border-radius:14px;background:#111118">${t('gtip')}</span></span></div>
+ ${SV[cat].map((s,sIdx)=>`<div class="flex justify-between items-center py-3 border-b border-white/10"><span>${s[i]}</span><div class="flex items-center gap-3"><b class="whitespace-nowrap">${fmt(s[2]*MUL[grade])}</b><button type="button" onclick="openBook(${cat},0,'',${sIdx})" class="w-7 h-7 rounded-full border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition cursor-pointer" aria-label="Book">${ic.r}</button></div></div>`).join('')}</div></div>`}
+
+function certCardMarkup(val,isFlipped,interactive=true){
+ const ct=CERT_TIERS.find(x=>x.val===val)||CERT_TIERS[1];
+ const i=L==='en'?1:0;
+ return `
+  <div class="cw" ${interactive?'onmousemove="tiltCert(event,this)" onmouseleave="resetCertTilt(this)"':''}>
+   <div class="card3-wrap" onclick="certFlipped=!certFlipped;rHome()" style="transform:${isFlipped?'rotateY(180deg)':'rotateY(0deg)'}">
+    <div class="card3-face ${ct.cls}">
+     <div class="flex justify-between items-start">
+      <div>
+       <div class="ser text-lg font-bold tracking-wider">NOIRE &amp; BLADE</div>
+       <div class="text-[10px] uppercase tracking-widest opacity-75 mt-0.5">${i?ct.tierEn:ct.tierRu}</div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/25 backdrop-blur-sm border border-current/20">GIFT PASS</span>
+     </div>
+     <div class="my-auto">
+      <div class="ser text-4xl sm:text-5xl font-bold tracking-tight">${fmt(ct.val)}</div>
+      <div class="text-xs opacity-85 mt-1.5 font-medium">${i?ct.perkEn:ct.perkRu}</div>
+     </div>
+     <div class="flex justify-between items-center text-[10px] uppercase tracking-widest opacity-75 pt-2 border-t border-current/15">
+      <span>${L==='en'?'Valid across all 5 cities':'Действует во всех 5 городах'}</span>
+      <span class="flex items-center gap-1 font-bold">${ic.flip} ${L==='en'?'Flip':'Повернуть'}</span>
+     </div>
+    </div>
+    <div class="card3-face card3-back ${ct.cls}">
+     <div class="flex justify-between items-center">
+      <span class="text-[10px] font-bold uppercase tracking-widest opacity-75">NOIRE &amp; BLADE · MEMBER PASS</span>
+      <span class="font-mono text-xs font-bold">NB-${ct.val}-2026</span>
+     </div>
+     <div class="flex items-center gap-4 my-auto">
+      <div class="w-16 h-16 rounded-xl bg-white p-1.5 shrink-0 shadow-md">
+       <svg viewBox="0 0 36 36" class="w-full h-full fill-black">
+        <rect x="2" y="2" width="10" height="10" rx="1.5"/><rect x="4" y="4" width="6" height="6" fill="#fff"/><rect x="5.5" y="5.5" width="3" height="3"/>
+        <rect x="24" y="2" width="10" height="10" rx="1.5"/><rect x="26" y="4" width="6" height="6" fill="#fff"/><rect x="27.5" y="5.5" width="3" height="3"/>
+        <rect x="2" y="24" width="10" height="10" rx="1.5"/><rect x="4" y="26" width="6" height="6" fill="#fff"/><rect x="5.5" y="27.5" width="3" height="3"/>
+        <rect x="15" y="4" width="3" height="3"/><rect x="19" y="8" width="3" height="3"/><rect x="15" y="14" width="6" height="6"/><rect x="24" y="15" width="4" height="4"/><rect x="15" y="24" width="3" height="6"/><rect x="21" y="27" width="6" height="3"/><rect x="29" y="22" width="5" height="5"/>
+       </svg>
+      </div>
+      <div class="text-xs space-y-1 opacity-90">
+       <div class="font-bold">${L==='en'?'How to redeem:':'Как использовать:'}</div>
+       <div class="text-[11px] leading-snug opacity-80">${L==='en'?'Show this QR code at any NOIRE & BLADE lounge or enter the code during online booking.':'Покажите QR-код администратору в любом филиале или укажите при онлайн-записи.'}</div>
+      </div>
+     </div>
+     <div class="flex justify-between items-center text-[10px] opacity-75 pt-2 border-t border-current/15">
+      <span>${L==='en'?'Valid for 12 months':'Срок действия 12 месяцев'}</span>
+      <span>noireblade.ru</span>
+     </div>
+    </div>
+   </div>
+  </div>`;
+}
+
+function tiltCert(e,el){
+ const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ const baseRot=certFlipped?180:0;
+ el.firstElementChild.style.transform=`rotateY(${baseRot+x*24}deg) rotateX(${-y*24}deg)`;
+}
+function resetCertTilt(el){el.firstElementChild.style.transform=certFlipped?'rotateY(180deg)':'rotateY(0deg)'}
+
+function certBlock(){
+ return `<div class="glass spot mt-10 p-6 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+  <div>
+   <h2 class="text-3xl mb-3">${t('certH')}</h2>
+   <p class="text-[#c8c8d0] mb-5">${t('certP')}</p>
+   <div class="flex flex-wrap gap-2 mb-6">${CERT_TIERS.map(ct=>`<button type="button" class="chip ${ct.val===cv?'on':''}" onclick="cv=${ct.val};rHome()">${fmt(ct.val)}</button>`).join('')}</div>
+   <div class="flex flex-wrap gap-2.5">
+    <button type="button" class="btn pri sh" onclick="openCert()">${t('certB')}</button>
+    <button type="button" class="btn flex items-center gap-1.5" onclick="certFlipped=!certFlipped;rHome()">${ic.flip}<span>${L==='en'?'Flip card':'Повернуть карту'}</span></button>
+   </div>
+  </div>
+  ${certCardMarkup(cv,certFlipped,true)}
+ </div>`;
+}
+
+function branches(){
+ const i=L==='en'?1:0,cs=ts('city'),ql=q.toLowerCase();
+ const list=BR.filter(b=>(city<0||+b.c===city)&&(!ql||(b.m[i]+' '+b.a[i]).toLowerCase().includes(ql)));
+ return `<div class="mt-10"><h2 class="text-3xl mb-4">${t('brH')}</h2><div class="flex flex-wrap gap-2 mb-4"><button type="button" class="chip ${city<0?'on':''}" onclick="city=-1;rHome()">${t('all')}</button>${cs.map((c,j)=>`<button type="button" class="chip ${city===j?'on':''}" onclick="city=${j};rHome()">${c}</button>`).join('')}</div>
+ <input id="qs" class="fld max-w-md mb-5" placeholder="${t('brS')}" value="${q}" oninput="q=this.value;rBr()">
+ <div id="brl" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${brCards(list,i,cs)}</div></div>`}
+
+function cycleBrPhoto(idx,dir,e){
+ if(e)e.stopPropagation();
+ const len=BR[idx].imgs.length;
+ brPhotoIdx[idx]=(brPhotoIdx[idx]+dir+len)%len;
+ const imgEl=document.getElementById(`br-img-${idx}`);
+ const capEl=document.getElementById(`br-cap-${idx}`);
+ const dotsEl=document.getElementById(`br-dots-${idx}`);
+ const i=L==='en'?1:0;
+ if(imgEl)imgEl.src=U(BR[idx].imgs[brPhotoIdx[idx]]);
+ if(capEl)capEl.textContent=BR[idx].caps[brPhotoIdx[idx]][i];
+ if(dotsEl)dotsEl.innerHTML=BR[idx].imgs.map((_,k)=>`<span class="h-1 rounded-full transition-all ${k===brPhotoIdx[idx]?'w-4 bg-white':'w-1.5 bg-white/40'}"></span>`).join('');
+}
+
+function brCards(list,i,cs){
+ return list.map(b=>{
+  const idx=BR.indexOf(b);
+  const pIdx=brPhotoIdx[idx]||0;
+  return `<div class="glass spot overflow-hidden flex flex-col justify-between">
+   <div class="relative h-52 zoom vig bg-[#121216] group">
+    <img id="br-img-${idx}" src="${U(b.imgs[pIdx])}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-all duration-500">
+    <div class="absolute inset-0 z-[2]" style="background:linear-gradient(0deg,rgba(6,6,8,.92),transparent 58%)"></div>
+    <span class="absolute z-[3] top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/70 border border-white/15">${cs[b.c]}</span>
+    <button type="button" onclick="openBranchGallery(${idx},${pIdx})" class="absolute z-[3] top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/75 border border-white/20 flex items-center gap-1 hover:bg-white hover:text-black transition cursor-pointer">
+     ${ic.eye}<span>${b.imgs.length} ${L==='en'?'photos':'фото'}</span>
+    </button>
+    <button type="button" onclick="cycleBrPhoto(${idx},-1,event)" aria-label="Prev photo" class="absolute z-[3] left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-white opacity-85 hover:bg-white hover:text-black transition cursor-pointer">${ic.l}</button>
+    <button type="button" onclick="cycleBrPhoto(${idx},1,event)" aria-label="Next photo" class="absolute z-[3] right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-white opacity-85 hover:bg-white hover:text-black transition cursor-pointer">${ic.r}</button>
+    <div class="absolute z-[3] bottom-2.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+     <span id="br-cap-${idx}" class="text-[11px] text-white/90 font-medium truncate">${b.caps[pIdx][i]}</span>
+     <div id="br-dots-${idx}" class="flex gap-1 shrink-0">${b.imgs.map((_,k)=>`<span class="h-1 rounded-full transition-all ${k===pIdx?'w-4 bg-white':'w-1.5 bg-white/40'}"></span>`).join('')}</div>
+    </div>
+   </div>
+   <div class="p-5 flex-1 flex flex-col justify-between">
+    <div>
+     <div class="flex items-center gap-2 text-lg ser mb-1.5">${metroBadge(b.mc)}<span>${b.m[i]}</span></div>
+     <div class="text-sm text-[#c8c8d0] mb-1">${b.a[i]}</div>
+     <div class="text-xs text-[#9a9aa5] mb-1">${t('hrs')}</div>
+     <div class="text-xs text-[#9a9aa5] flex items-center gap-1 mb-4">${ic.ph}<span>${b.p}</span></div>
+    </div>
+    <div class="flex gap-2">
+     <button type="button" class="btn pri flex-1" onclick="openBook(0,${idx})">${t('book')}</button>
+     <button type="button" class="btn" onclick="openBranchGallery(${idx},${pIdx})">${t('interior')}</button>
+    </div>
+   </div>
+  </div>`;
+ }).join('');
+}
+
+function rBr(){const i=L==='en'?1:0,cs=ts('city'),ql=q.toLowerCase();$('#brl').innerHTML=brCards(BR.filter(b=>(city<0||+b.c===city)&&(!ql||(b.m[i]+' '+b.a[i]).toLowerCase().includes(ql))),i,cs)}
+function rHome(){const f=document.activeElement&&document.activeElement.id;$('#v0').innerHTML=hero()+price()+certBlock()+branches();if(f==='qs'){const e=$('#qs');e.focus();e.setSelectionRange(q.length,q.length)}}
+
+function openBranchGallery(idx,startPhoto=0){modalBrIdx=idx;modalPhotoIdx=startPhoto;renderBranchModal()}
+function renderBranchModal(){
+ const b=BR[modalBrIdx],i=L==='en'?1:0,cs=ts('city');
+ modal(`
+  <div class="flex justify-between items-start gap-3 mb-3">
+   <div>
+    <div class="text-xs text-[#9a9aa5] mb-1">${cs[b.c]} · ${t('hrs')}</div>
+    <h3 class="text-2xl flex items-center gap-2">${metroBadge(b.mc)}<span>${b.m[i]}</span></h3>
+    <div class="text-xs text-[#c8c8d0] mt-1">${b.a[i]} · ${b.p}</div>
+   </div>
+   <button type="button" onclick="closeMod()" aria-label="${t('close')}" class="cursor-pointer bg-transparent border-0 text-white">${ic.x}</button>
+  </div>
+  <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-[#141418] my-3">
+   <img src="${U(b.imgs[modalPhotoIdx])}" alt="" class="w-full h-full object-cover">
+   <div class="absolute inset-0" style="background:linear-gradient(0deg,rgba(6,6,8,.85),transparent 45%)"></div>
+   <button type="button" onclick="modalPhotoIdx=(modalPhotoIdx-1+${b.imgs.length})%${b.imgs.length};renderBranchModal()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer">${ic.l}</button>
+   <button type="button" onclick="modalPhotoIdx=(modalPhotoIdx+1)%${b.imgs.length};renderBranchModal()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer">${ic.r}</button>
+   <div class="absolute bottom-3 left-4 right-4 flex justify-between items-center text-xs">
+    <span class="font-semibold text-white">${b.caps[modalPhotoIdx][i]}</span>
+    <span class="px-2 py-0.5 rounded-full bg-black/65 text-[#c8c8d0]">${modalPhotoIdx+1} / ${b.imgs.length}</span>
+   </div>
+  </div>
+  <div class="grid grid-cols-4 gap-2 mb-4">
+   ${b.imgs.map((imgId,k)=>`
+    <button type="button" onclick="modalPhotoIdx=${k};renderBranchModal()" class="relative h-14 rounded-xl overflow-hidden border-2 transition cursor-pointer ${k===modalPhotoIdx?'border-white scale-[1.02]':'border-transparent opacity-55 hover:opacity-90'}">
+     <img src="${U(imgId,400)}" alt="" class="w-full h-full object-cover">
+    </button>
+   `).join('')}
+  </div>
+  <p class="text-sm text-[#c8c8d0] leading-relaxed mb-5">${b.desc[i]}</p>
+  <button type="button" class="btn pri sh w-full" onclick="closeMod();openBook(0,${modalBrIdx})">${t('book')} — ${b.m[i]}</button>
+ `);
+}
+
+/* LOYALTY TAB */
+function loy(){
+ const ln=ts('lv'),i=L==='en'?1:0;
+ const tierIdx=LOY_TIERS.findIndex(x=>x.pct===cpct);
+ const activeTier=LOY_TIERS[tierIdx>=0?tierIdx:2];
+ const tiltY=[15,-14,16][scr];
+ const tiltX=[4,5,-3][scr];
+
+ const appSlides=[
+  {num:'01',tagRu:'Главная с балансом',tagEn:'Home & Balance',titleRu:'Твой кэшбэк перед глазами',titleEn:'Your cashback right in front',descRu:'Актуальный баланс баллов, текущий металлический статус и история начислений собраны на главном экране.',descEn:'Live points balance, current metallic status, and accrual history on the main screen.'},
+  {num:'02',tagRu:'Салоны на карте',tagEn:'Lounges on Map',titleRu:'Запись без лишних звонков',titleEn:'Book without phone calls',descRu:'Выбери барбершоп по ветке метро, своего мастера и удобное время за 15 секунд.',descEn:'Pick your barbershop by metro station, preferred master, and time slot in 15 seconds.'},
+  {num:'03',tagRu:'Внутренний магазин',tagEn:'In-App Store',titleRu:'Превращай баллы в полезные покупки',titleEn:'Turn points into real purchases',descRu:'Оплачивай баллами пасту для укладки, масло для бороды и подарочные сертификаты.',descEn:'Redeem loyalty points for matte styling clay, beard oil, and gift certificates.'}
+ ];
+ const curSlide=appSlides[scr];
+
+ const phone=`
+  <div class="phone-stage">
+   <div class="iphone17" style="transform:rotateY(${tiltY}deg) rotateX(${tiltX}deg)">
+    <div class="iphone17-btn-l1"></div><div class="iphone17-btn-l2"></div><div class="iphone17-btn-l3"></div><div class="iphone17-btn-r1"></div>
+    <div class="iphone17-inner">
+     <div class="flex items-center justify-between px-5 pt-3 text-[11px] font-semibold text-white z-10">
+      <span>9:41</span>
+      <div class="w-20 h-[22px] bg-black rounded-full border border-white/10 flex items-center justify-between px-2">
+       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="w-2 h-2 rounded-full bg-zinc-800"></span>
+      </div>
+      <div class="flex items-center gap-1">
+       <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="7" width="2.2" height="5" rx=".6"/><rect x="4.5" y="5" width="2.2" height="7" rx=".6"/><rect x="8" y="2.5" width="2.2" height="9.5" rx=".6"/><rect x="11.5" y="0" width="2.2" height="12" rx=".6"/></svg>
+       <span class="inline-block w-5 h-2.5 border border-white/75 rounded-[3px] p-[1px]"><span class="block h-full w-4/5 bg-white rounded-[1px]"></span></span>
+      </div>
+     </div>
+     <div class="px-3.5 py-2.5 my-auto space-y-2.5 text-xs z-10 scr-anim">
+      ${scr===0 ? `
+       <div class="rounded-2xl p-3.5 shadow-lg transition-all" style="background:${activeTier.bg};color:${activeTier.tx}">
+        <div class="flex justify-between items-center text-[10px] uppercase font-bold opacity-75"><span>${t('s1')}</span><span>${ln[tierIdx>=0?tierIdx:2]}</span></div>
+        <div class="ser text-3xl font-bold my-1">${fmt(12400)}</div>
+        <div class="text-[10px] font-bold opacity-85">${L==='en'?`Cashback ${activeTier.pct}% per visit`:`Кэшбэк ${activeTier.pct}% за каждый визит`}</div>
+       </div>
+       <div class="grid grid-cols-2 gap-2">
+        <div class="glass p-2.5" style="border-radius:14px"><div class="text-sm font-extrabold">${activeTier.pct}%</div><div class="text-[9px] text-[#9a9aa5]">${L==='en'?'Haircut return':'За стрижку'}</div></div>
+        <div class="glass p-2.5" style="border-radius:14px"><div class="text-sm font-extrabold">55%</div><div class="text-[9px] text-[#9a9aa5]">${L==='en'?'Shop discount':'В магазине'}</div></div>
+       </div>
+       <button type="button" onclick="openBook()" class="w-full py-2.5 rounded-xl bg-white text-black font-bold text-[11px] flex items-center justify-between px-3 cursor-pointer"><span>${L==='en'?'Quick Online Booking':'Онлайн-запись'}</span><span>→</span></button>
+      ` : scr===1 ? `
+       <div class="text-[11px] font-bold px-1">${L==='en'?'Choose Lounge':'Выбери салон'}</div>
+       <div class="mini-map rounded-2xl p-3 border border-white/15 h-44 relative flex flex-col justify-between overflow-hidden">
+        <div class="flex gap-1.5"><span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white text-black">${L==='en'?'Nearest':'Ближайшие'}</span><span class="px-2 py-0.5 rounded-full text-[9px] bg-black/70 text-[#9a9aa5]">${L==='en'?'Favorites':'Избранные'}</span></div>
+        <div class="mx-auto my-auto w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-black text-xs shadow-xl ring-4 ring-white/25">NB</div>
+        <div class="rounded-xl p-2.5 bg-[#0a0a0e]/95 border border-white/15 flex items-center justify-between">
+         <div class="min-w-0 pr-2"><div class="text-[10px] font-bold truncate flex items-center gap-1">${metroBadge(BR[0].mc)}<span>NOIRE &amp; BLADE ${BR[0].m[i]}</span></div><div class="text-[9px] text-[#9a9aa5] truncate">${BR[0].a[i]}</div></div>
+         <span class="px-2 py-1 rounded-lg bg-white text-black text-[9px] font-bold shrink-0">10:00</span>
+        </div>
+       </div>
+      ` : `
+       <div class="text-[11px] font-bold px-1">${t('s3')}</div>
+       ${PR.slice(0,3).map(p=>`<div class="glass p-2.5 flex items-center justify-between gap-2" style="border-radius:14px"><div class="relative w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-zinc-800">${im(p[6])}</div><div class="min-w-0 flex-1"><div class="text-[11px] font-semibold truncate">${p[i]}</div><div class="text-[9px] text-[#9a9aa5]">${L==='en'?'With points:':'С баллами:'} <b class="text-white">${fmt(p[4]*0.45)}</b></div></div></div>`).join('')}
+      `}
+     </div>
+     <div class="pb-2.5 pt-1 z-10 px-4">
+      <div class="grid grid-cols-4 text-[8px] text-center text-[#9a9aa5] pb-2 border-t border-white/10 pt-1.5">
+       <span class="${scr===0?'text-white font-bold':''}">${L==='en'?'Home':'Главная'}</span>
+       <span class="${scr===1?'text-white font-bold':''}">${L==='en'?'Map':'Салоны'}</span>
+       <span class="${scr===2?'text-white font-bold':''}">${L==='en'?'Shop':'Магазин'}</span>
+       <span>${L==='en'?'Profile':'Профиль'}</span>
+      </div>
+      <div class="w-24 h-1 bg-white/80 rounded-full mx-auto"></div>
+     </div>
+    </div>
+   </div>
+  </div>`;
+
+ const tot=visits*2200*cpct/100;
+ return `
+  <div class="mt-4 space-y-8">
+   <div>
+    <h1 class="text-4xl md:text-5xl mb-2">${t('loyH')}</h1>
+    <p class="text-sm text-[#9a9aa5]">${t('loySub')}</p>
+   </div>
+   <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    ${LOY_TIERS.map((l,j)=>{
+     const isAct=l.pct===cpct;
+     return `<button type="button" onclick="cpct=${l.pct};rLoy()" class="spot text-left rounded-3xl p-5 h-44 flex flex-col justify-between transition-all duration-300 cursor-pointer ${isAct?'ring-2 ring-white scale-[1.02]':'opacity-75 hover:opacity-100'}" style="background:${l.bg};color:${l.tx}">
+      <div class="flex justify-between items-start gap-2"><span class="ser text-lg font-bold">${ln[j]}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-black/20 font-bold">${i?l.tagEn:l.tagRu}</span></div>
+      <div><div class="ser text-4xl font-bold">${l.pct}%</div><div class="text-[10px] opacity-80 mt-1 line-clamp-2">${i?l.perkEn:l.perkRu}</div></div>
+     </button>`;
+    }).join('')}
+   </div>
+   <div class="grid lg:grid-cols-12 gap-6 loy-stage rounded-[28px]" style="--loy-glow:${activeTier.glow}">
+    <div class="glass lg:col-span-6 p-6 flex flex-col justify-between">
+     <div class="rounded-2xl p-5 mb-6 tier-pop" style="background:${activeTier.bg};color:${activeTier.tx}">
+      <div class="flex justify-between items-center text-xs font-bold uppercase opacity-75"><span>${ln[tierIdx>=0?tierIdx:2]} · ${i?activeTier.tagEn:activeTier.tagRu}</span><span>${activeTier.pct}%</span></div>
+      <div class="text-sm font-semibold mt-2">${i?activeTier.perkEn:activeTier.perkRu}</div>
+     </div>
+     <div class="flex items-end gap-3 h-36 mb-6">
+      ${LOY_TIERS.map((l,j)=>`<button type="button" onclick="cpct=${l.pct};rLoy()" class="flex-1 flex flex-col justify-end items-center gap-1.5 h-full cursor-pointer bg-transparent border-0" aria-label="${ln[j]}"><span class="text-xs font-bold text-white">${l.pct}%</span><span class="w-full rounded-t-xl transition-all duration-300 ${l.pct===cpct?'ring-2 ring-white':'opacity-40 hover:opacity-75'}" style="height:${l.pct*1.15}px;background:${l.bg}"></span></button>`).join('')}
+     </div>
+     <div>
+      <h3 class="text-xl mb-3">${t('calcH')}</h3>
+      <label class="lbl">${t('visits')}: <b id="vnum">${visits}</b></label>
+      <input type="range" min="6" max="60" value="${visits}" oninput="visits=+this.value;calc()">
+      <label class="lbl">${t('pct')}: <b id="pv">${cpct}</b>%</label>
+      <input type="range" min="50" max="100" step="10" value="${cpct}" oninput="cpct=+this.value;rLoy()">
+      <div class="mt-5 text-xs text-[#9a9aa5]">${t('back')}</div>
+      <div id="tot" class="ser text-4xl mt-1">${fmt(tot)}</div>
+     </div>
+    </div>
+    <div class="glass lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <h2 class="text-3xl leading-tight">${t('appH')}</h2>
+      <p class="text-xs text-[#9a9aa5] max-w-[230px]">${t('appSub')}</p>
+     </div>
+     <div class="grid sm:grid-cols-12 gap-5 items-center my-auto">
+      <div class="sm:col-span-6 flex justify-center">${phone}</div>
+      <div class="sm:col-span-6">
+       <div class="glass p-5 space-y-4" style="border-radius:22px;background:rgba(255,255,255,.04)">
+        <div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-black">${curSlide.num}</span><span class="text-xs text-[#9a9aa5]">${i?curSlide.tagEn:curSlide.tagRu}</span></div>
+        <div><h3 class="text-2xl leading-snug">${i?curSlide.titleEn:curSlide.titleRu}</h3><p class="text-xs text-[#c8c8d0] mt-2 leading-relaxed">${i?curSlide.descEn:curSlide.descRu}</p></div>
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+         <div class="flex gap-1.5">${[0,1,2].map(idx=>`<button type="button" onclick="scr=${idx};rLoy()" aria-label="Slide ${idx+1}" class="h-1.5 rounded-full transition-all cursor-pointer ${idx===scr?'w-7 bg-white':'w-2 bg-white/25'}"></button>`).join('')}</div>
+         <div class="flex gap-2">
+          <button type="button" onclick="rot(-1)" aria-label="Previous screen" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 flex items-center justify-center hover:bg-white/15 transition cursor-pointer text-white">${ic.l}</button>
+          <button type="button" onclick="rot(1)" aria-label="Next screen" class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:opacity-90 transition shadow-lg cursor-pointer">${ic.r}</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>`;
+}
+
+function calc(){const el=$('#tot');if(el)el.textContent=fmt(visits*2200*cpct/100);const pv=$('#pv');if(pv)pv.textContent=cpct;const vn=$('#vnum');if(vn)vn.textContent=visits}
+function rot(d){scr=(scr+d+3)%3;rLoy()}
+function rLoy(){const v1=document.getElementById('v1');if(v1)v1.innerHTML=loy()}
+
+/* SHOP TAB */
+function shop(){
+ const i=L==='en'?1:0;
+ return `<h1 class="text-4xl md:text-5xl mb-8 mt-4">${t('shopH')}</h1>
+ <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${PR.map(p=>`
+  <div class="glass spot overflow-hidden">
+   <div class="relative h-60 zoom vig bg-[#121216]">
+    ${im(p[6])}
+    <div class="absolute inset-0 z-[2]" style="background:linear-gradient(0deg,rgba(6,6,8,.88),rgba(6,6,8,.15) 60%,transparent)"></div>
+    ${p[5]?`<span class="absolute z-[3] top-3 left-3 btn pri !py-1 !px-3">${t(p[5])}</span>`:''}
+    <div class="absolute z-[3] bottom-3 left-4 right-4 flex items-center justify-between">
+     <span class="ser text-xs tracking-widest uppercase text-white/90 bg-black/65 px-2.5 py-1 rounded-full border border-white/15">NOIRE &amp; BLADE LAB</span>
+     <span class="text-[11px] text-[#c8c8d0]">${p[2+i]}</span>
+    </div>
+   </div>
+   <div class="p-5">
+    <h3 class="text-xl">${p[i]}</h3>
+    <div class="ser text-2xl my-3">${fmt(p[4])}</div>
+    <div class="flex gap-2">
+     <a class="btn flex-1 text-center" href="https://www.wildberries.ru" target="_blank" rel="noopener">Wildberries</a>
+     <a class="btn flex-1 text-center" href="https://www.ozon.ru" target="_blank" rel="noopener">Ozon</a>
+    </div>
+   </div>
+  </div>`).join('')}
+ </div>`}
+
+/* FRANCHISE TAB */
+function fr(){
+ const R=[['Оборот сети','Network revenue','1,8 млрд ₽','$19M'],['Запуск','Launch','45 дней','45 days'],['Средняя прибыль','Average profit','от 450 000 ₽/мес','from $4,800/mo'],['Окупаемость','Payback','9–14 мес.','9–14 mo.']];
+ const C=[['Готовые стандарты, бренд и обучение','Ready standards, brand and training'],['Запуск за 45 дней','Launch in 45 days'],['Закупки со скидкой сети','Network purchasing discounts'],['Кэшбэк-приложение с первого дня','Loyalty app from day one']];
+ const C2=[['Бренд строится годами','Brand takes years to build'],['Запуск 6–12 месяцев','Launch in 6–12 months'],['Розничные цены на закупку','Retail purchasing prices'],['Приложение — отдельный проект','App is a separate project']];
+ const i=L==='en'?1:0,cm=ts('cmp');
+ return `<h1 class="text-4xl md:text-5xl mb-8 mt-4">${t('frH')}</h1>
+ <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">${R.map(r=>`<div class="glass spot p-6"><div class="text-sm text-[#9a9aa5]">${r[i]}</div><div class="ser text-3xl mt-2">${r[2+i]}</div></div>`).join('')}</div>
+ <div class="grid md:grid-cols-3 gap-4 mb-8">
+  <div class="relative h-48 rounded-3xl overflow-hidden zoom vig glass">${im(P.b1)}<div class="absolute z-[3] bottom-3 left-4 text-xs font-semibold">${L==='en'?'Turnkey Lounge Design':'Дизайн-проект зала под ключ'}</div></div>
+  <div class="relative h-48 rounded-3xl overflow-hidden zoom vig glass">${im(P.b5)}<div class="absolute z-[3] bottom-3 left-4 text-xs font-semibold">${L==='en'?'Ergonomic Barber Stations':'Эргономика рабочих мест'}</div></div>
+  <div class="relative h-48 rounded-3xl overflow-hidden zoom vig glass">${im(P.b2)}<div class="absolute z-[3] bottom-3 left-4 text-xs font-semibold">${L==='en'?'Proprietary CRM & App':'Единая CRM и приложение'}</div></div>
+ </div>
+ <div class="grid lg:grid-cols-5 gap-6">
+  <div class="glass lg:col-span-3 p-5 overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left"><th class="p-3">${cm[0]}</th><th class="p-3 text-[#9a9aa5]">${cm[1]}</th></tr></thead><tbody>${C.map((c,j)=>`<tr class="border-t border-white/10"><td class="p-3 flex gap-2 items-start"><span class="mt-0.5">${ic.ok}</span>${c[i]}</td><td class="p-3 text-[#9a9aa5]">${C2[j][i]}</td></tr>`).join('')}</tbody></table></div>
+  <form class="glass lg:col-span-2 p-6" onsubmit="event.preventDefault();this.innerHTML='<div class=&quot;flex gap-2 items-center&quot;>${ic.ok.replace(/"/g,'')} ${t('ok')}</div>'">
+   <h3 class="text-xl mb-2">${t('frm')}</h3>
+   <label class="lbl">${t('name')}</label><input class="fld" required>
+   <label class="lbl">${t('phone')}</label>${phoneFieldHTML('fr',true)}
+   <label class="lbl">${t('email')}</label><input class="fld" type="email" required>
+   <label class="flex items-start gap-2 text-[11px] text-[#9a9aa5] mt-3 cursor-pointer"><input type="checkbox" checked required class="mt-0.5 accent-white"><span>${t('consentText')}</span></label>
+   <button type="submit" class="btn pri sh mt-4 w-full">${t('send')}</button>
+  </form>
+ </div>`}
+
+/* CAREERS TAB */
+function jobs(){
+ const J=[
+  ['Мастер-барбер','Master barber','Стабильный поток гостей, обучение и рост до Премиум-грейда.','Steady client flow, training and growth up to the Premium grade.',P.b3],
+  ['Администратор','Administrator','Встречаем гостей на ресепшене, ведём записи, держим сервис на уровне.','Welcome guests at the reception desk, manage bookings, keep service sharp.',P.b6],
+  ['Тайный покупатель','Mystery guest','Стрижка с возвратом 100% чека за фотоотчёт и проверку сервиса.','A haircut with a 100% receipt refund for a photo report and service review.',P.b7]
+ ];
+ const i=L==='en'?1:0;
+ return `<h1 class="text-4xl md:text-5xl mb-8 mt-4">${t('jobH')}</h1><div class="grid md:grid-cols-3 gap-5">${J.map(j=>`<div class="glass spot overflow-hidden"><div class="relative h-52 zoom vig bg-[#14141a]">${im(j[4])}</div><div class="p-5"><h3 class="text-2xl mb-2">${j[i]}</h3><p class="text-sm text-[#c8c8d0] mb-4">${j[2+i]}</p><button type="button" class="btn pri" onclick="openApply('${j[i]}')">${t('apply')}</button></div></div>`).join('')}</div>`}
+
+/* STEP-BY-STEP BOOKING WIZARD */
+function openBook(c,b,presetNote='',svcIdx=0){
+ bk.step=1;
+ bk.done=false;
+ if(b!==undefined){bk.b=b;bk.m=0;}
+ if(c!==undefined&&c!==null){
+  const offset=SV.slice(0,c).reduce((acc,arr)=>acc+arr.length,0);
+  bk.s=offset+(svcIdx||0);
+ }
+ if(presetNote!==undefined)bk.note=presetNote;
+ drawer();
+ $('#drawer').classList.add('on');
+ $('#ov').classList.add('on');
+}
+function closeBook(){$('#drawer').classList.remove('on');$('#ov').classList.remove('on')}
+function days(){const a=[];for(let k=0;k<7;k++){const d=new Date();d.setDate(d.getDate()+k);a.push(d.toLocaleDateString(L==='en'?'en-GB':'ru-RU',{weekday:'short',day:'numeric',month:'short'}))}return a}
+function slots(){const a=[];for(let m=600;m<=1290;m+=30)a.push(String(m/60|0).padStart(2,'0')+':'+(m%60?'30':'00'));return a}
+
+function setBkStep(st){bk.step=st;drawer();}
+
+function drawer(){
+ const i=L==='en'?1:0,all=SV.flat(),g=ts('grades'),cs=ts('city');
+ const branchObj=BR[bk.b]||BR[0];
+ const localMasters=CITY_MASTERS[branchObj.c]||CITY_MASTERS['0'];
+ const mObj=localMasters[bk.m]||localMasters[0];
+ const mName=i?mObj.en:mObj.ru;
+ const totalPrice=fmt(all[bk.s][2]*MUL[bk.m]);
+
+ if(bk.done){
+  $('#drawer').innerHTML=`
+   <div class="p-6 flex-1 flex flex-col justify-between bk-step-anim">
+    <div>
+     <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl">${t('done')}</h2>
+      <button type="button" onclick="closeBook()" aria-label="${t('close')}" class="cursor-pointer bg-transparent border-0 text-white">${ic.x}</button>
+     </div>
+     <div class="glass p-5 text-sm space-y-3">
+      <div class="flex items-center gap-2 font-bold text-base">${metroBadge(branchObj.mc)}<span>${cs[branchObj.c]} — ${branchObj.m[i]}</span></div>
+      <div class="text-xs text-[#9a9aa5]">${branchObj.a[i]}</div>
+      <div class="pt-3 border-t border-white/10 flex justify-between"><span>${all[bk.s][i]}</span><b>${totalPrice}</b></div>
+      <div class="flex justify-between"><span>${L==='en'?'Specialist':'Мастер'}</span><span>${mName} (${g[bk.m]})</span></div>
+      <div class="flex justify-between"><span>${L==='en'?'Date & Time':'Дата и время'}</span><b>${days()[bk.d]}, ${bk.tm}</b></div>
+      <div class="pt-3 border-t border-white/10 text-xs text-[#c8c8d0]">${bk.name} · ${CODES[bk.code].d} ${bk.ph}${bk.email?' · '+bk.email:''}</div>
+      ${bk.note?`<div class="px-3 py-2 rounded-xl bg-white/10 text-xs font-semibold">${bk.note}</div>`:''}
+     </div>
+    </div>
+    <button type="button" class="btn pri w-full mt-6" onclick="closeBook()">${t('close')}</button>
+   </div>`;
+  return;
+ }
+
+ const stepTitles=L==='en'
+  ? ['1. Location','2. Service','3. Expert','4. Date & Time','5. Contacts']
+  : ['1. Локация','2. Услуга','3. Мастер','4. Дата и время','5. Контакты'];
+
+ let bodyHTML='';
+
+ if(bk.step===1){
+  bodyHTML=`
+   <div class="space-y-2.5 bk-step-anim">
+    <div class="text-xs text-[#9a9aa5] mb-2">${L==='en'?'Choose a barbershop in Moscow, Saint Petersburg, Kazan, Minsk or Dubai:':'Выберите барбершоп в Москве, Санкт-Петербурге, Казани, Минске или Дубае:'}</div>
+    ${BR.map((b,j)=>`
+     <button type="button" onclick="bk.b=${j};bk.m=0;setBkStep(2)" class="w-full text-left p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 cursor-pointer ${j===bk.b?'bg-white text-black border-white':'glass border-white/10 text-white hover:border-white/30'}">
+      <div class="flex items-center gap-3 min-w-0">
+       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-zinc-800">${im(b.imgs[0])}</div>
+       <div class="min-w-0">
+        <div class="text-[10px] uppercase font-bold opacity-65">${cs[b.c]}</div>
+        <div class="text-sm font-bold flex items-center gap-1.5 truncate">${metroBadge(b.mc)}<span class="truncate">${b.m[i]}</span></div>
+        <div class="text-[11px] opacity-75 truncate">${b.a[i]}</div>
+       </div>
+      </div>
+      <span class="shrink-0">${ic.r}</span>
+     </button>
+    `).join('')}
+   </div>`;
+ } else if(bk.step===2){
+  bodyHTML=`
+   <div class="space-y-2 bk-step-anim">
+    <div class="text-xs text-[#9a9aa5] mb-2">${L==='en'?'Select grooming service:':'Выберите услугу или комплекс:'}</div>
+    ${all.map((s,j)=>`
+     <button type="button" onclick="bk.s=${j};setBkStep(3)" class="w-full text-left p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 cursor-pointer ${j===bk.s?'bg-white text-black border-white':'glass border-white/10 text-white hover:border-white/30'}">
+      <span class="text-sm font-semibold">${s[i]}</span>
+      <span class="text-sm font-extrabold shrink-0">${fmt(s[2]*MUL[bk.m])} →</span>
+     </button>
+    `).join('')}
+   </div>`;
+ } else if(bk.step===3){
+  bodyHTML=`
+   <div class="space-y-2.5 bk-step-anim">
+    <div class="text-xs text-[#9a9aa5] mb-2">${L==='en'?`Team in ${cs[branchObj.c]} (${branchObj.m[i]}):`:`Команда филиала ${cs[branchObj.c]} (${branchObj.m[i]}):`}</div>
+    ${localMasters.map((m,j)=>`
+     <button type="button" onclick="bk.m=${j};setBkStep(4)" class="w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 cursor-pointer ${j===bk.m?'bg-white text-black border-white':'glass border-white/10 text-white hover:border-white/30'}">
+      <div class="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 bg-zinc-800">${im(m.img)}</div>
+      <div class="flex-1 min-w-0">
+       <div class="flex items-center justify-between gap-2">
+        <span class="text-sm font-bold truncate">${i?m.en:m.ru}</span>
+        <span class="text-xs font-extrabold flex items-center gap-1 shrink-0">${ic.star} ${m.rt}</span>
+       </div>
+       <div class="text-xs font-semibold opacity-80 mt-0.5">${g[j]} · ${fmt(all[bk.s][2]*MUL[j])}</div>
+       <div class="text-[11px] opacity-70 mt-0.5">${i?m.expEn:m.expRu} · ${i?m.revEn:m.revRu}</div>
+      </div>
+     </button>
+    `).join('')}
+   </div>`;
+ } else if(bk.step===4){
+  bodyHTML=`
+   <div class="space-y-4 bk-step-anim">
+    <div>
+     <label class="lbl !mt-0">${t('date')}</label>
+     <div class="grid grid-cols-3 gap-1.5">
+      ${days().map((d,j)=>`<button type="button" onclick="bk.d=${j};drawer()" class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${j===bk.d?'bg-white text-black border-white':'glass border-white/10 text-white/80'}">${d}</button>`).join('')}
+     </div>
+    </div>
+    <div>
+     <label class="lbl">${t('time')}</label>
+     <div class="grid grid-cols-4 gap-1.5">
+      ${slots().map(s=>`<button type="button" class="slot ${s===bk.tm?'on':''}" onclick="bk.tm='${s}';drawer()">${s}</button>`).join('')}
+     </div>
+    </div>
+    <button type="button" onclick="setBkStep(5)" class="btn pri sh w-full mt-2">${L==='en'?'Next: Contacts →':'Далее: Контакты →'}</button>
+   </div>`;
+ } else {
+  bodyHTML=`
+   <div class="space-y-3 bk-step-anim">
+    <div class="glass p-3.5 text-xs space-y-1">
+     <div class="font-bold flex items-center gap-1.5">${metroBadge(branchObj.mc)}<span>${cs[branchObj.c]} — ${branchObj.m[i]}</span></div>
+     <div class="text-[#c8c8d0]">${all[bk.s][i]} · ${mName} · ${days()[bk.d]}, ${bk.tm}</div>
+    </div>
+    <div>
+     <label class="lbl !mt-1">${t('name')}</label>
+     <input class="fld" id="bn" value="${bk.name}" placeholder="${L==='en'?'Your name':'Ваше имя'}" oninput="bk.name=this.value">
+    </div>
+    <div>
+     <label class="lbl !mt-1">${t('phone')}</label>
+     ${phoneFieldHTML('bk',true)}
+    </div>
+    <div>
+     <label class="lbl !mt-1">${t('email')} (${L==='en'?'optional':'необязательно'})</label>
+     <input class="fld" type="email" value="${bk.email}" placeholder="guest@example.com" oninput="bk.email=this.value">
+    </div>
+    <label class="flex items-start gap-2 text-[11px] text-[#9a9aa5] pt-1 cursor-pointer"><input type="checkbox" checked class="mt-0.5 accent-white"><span>${t('consentText')}</span></label>
+    <button type="button" class="btn pri sh w-full mt-3" onclick="if(!bk.name||!bk.ph){mark();return}bk.done=true;drawer()">${t('conf')} · ${totalPrice}</button>
+   </div>`;
+ }
+
+ $('#drawer').innerHTML=`
+  <div class="p-5 border-b border-white/10 shrink-0">
+   <div class="flex justify-between items-center">
+    <div>
+     <div class="text-[11px] uppercase tracking-widest text-[#9a9aa5]">${stepTitles[bk.step-1]}</div>
+     <h2 class="text-2xl">${t('book')}</h2>
+    </div>
+    <button type="button" onclick="closeBook()" aria-label="${t('close')}" class="cursor-pointer bg-transparent border-0 text-white">${ic.x}</button>
+   </div>
+   ${bk.note?`<div class="mt-2.5 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-[11px] font-semibold">${bk.note}</div>`:''}
+   <div class="grid grid-cols-5 gap-1.5 mt-4">
+    ${[1,2,3,4,5].map(st=>`<button type="button" onclick="setBkStep(${st})" aria-label="Step ${st}" class="h-1.5 rounded-full transition-all cursor-pointer ${st<=bk.step?'bg-white':'bg-white/20'}"></button>`).join('')}
+   </div>
+  </div>
+  <div class="p-5 overflow-y-auto flex-1">${bodyHTML}</div>
+  <div class="p-4 border-t border-white/10 flex items-center justify-between gap-3 shrink-0 bg-[#08080b]">
+   ${bk.step>1
+    ? `<button type="button" onclick="setBkStep(${bk.step-1})" class="btn flex items-center gap-1">${ic.l}<span>${L==='en'?'Back':'Назад'}</span></button>`
+    : `<span class="text-xs text-[#9a9aa5]">${L==='en'?'Step 1 of 5':'Шаг 1 из 5'}</span>`
+   }
+   <div class="text-right">
+    <div class="text-[10px] text-[#9a9aa5]">${L==='en'?'Total':'Итого'}</div>
+    <div class="text-sm font-extrabold">${totalPrice}</div>
+   </div>
+  </div>
+ `;
+ if(bk.step===5){
+  const inp=document.getElementById('inp-bk');
+  if(inp)inp.value=bk.ph;
+  pickFlag('bk',bk.code);
+ }
+}
+
+function mark(){['bn','inp-bk'].forEach(id=>{const e=$('#'+id);if(e&&!e.value)e.style.borderColor='#fff'})}
+
+/* Interactive 3D Certificate Modal */
+function modal(h){$('#modbox').innerHTML=h;$('#mod').classList.add('on')}
+function closeMod(){$('#mod').classList.remove('on')}
+function okMsg(){return `<div class="flex justify-between"><h3 class="text-xl">${t('ok')}</h3></div><button type="button" class="btn pri mt-5 w-full" onclick="closeMod()">${t('close')}</button>`}
+
+let modalCertFlip=false;
+function openCert(){modalCertFlip=false;renderCertModal()}
+function renderCertModal(){
+ const i=L==='en'?1:0;
+ const ct=CERT_TIERS.find(x=>x.val===cv)||CERT_TIERS[1];
+ const noteStr=L==='en'?`Using Gift Pass ${fmt(ct.val)} (${ct.tierEn})`:`Запись по сертификату на ${fmt(ct.val)} (${ct.tierRu})`;
+ modal(`
+  <div class="flex justify-between items-center mb-3">
+   <div><h3 class="text-2xl">${t('certH')}</h3><div class="text-xs text-[#9a9aa5]">${i?ct.tierEn:ct.tierRu}</div></div>
+   <button type="button" onclick="closeMod()" aria-label="${t('close')}" class="cursor-pointer bg-transparent border-0 text-white">${ic.x}</button>
+  </div>
+  <div class="my-3">
+   <div class="cw">
+    <div class="card3-wrap" onclick="modalCertFlip=!modalCertFlip;renderCertModal()" style="transform:${modalCertFlip?'rotateY(180deg)':'rotateY(0deg)'}">
+     <div class="card3-face ${ct.cls}">
+      <div class="flex justify-between items-start">
+       <div><div class="ser text-base font-bold tracking-wider">NOIRE &amp; BLADE</div><div class="text-[10px] uppercase tracking-widest opacity-75">${i?ct.tierEn:ct.tierRu}</div></div>
+       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-black/25 border border-current/20">${certFormat==='box'?(L==='en'?'METAL BOX':'В КОНВЕРТЕ'):'DIGITAL PASS'}</span>
+      </div>
+      <div class="my-auto"><div class="ser text-4xl font-bold">${fmt(ct.val)}</div><div class="text-xs opacity-85 mt-1">${i?ct.perkEn:ct.perkRu}</div></div>
+      <div class="flex justify-between items-center text-[10px] uppercase tracking-widest opacity-75 pt-2 border-t border-current/15">
+       <span>${L==='en'?'Click card to flip':'Нажмите на карту для поворота'}</span><span>${ic.flip}</span>
+      </div>
+     </div>
+     <div class="card3-face card3-back ${ct.cls}">
+      <div class="flex justify-between items-center"><span class="text-[10px] font-bold uppercase tracking-widest opacity-75">NOIRE &amp; BLADE · GIFT PASS</span><span class="font-mono text-xs font-bold">NB-${ct.val}-VIP</span></div>
+      <div class="my-auto text-xs space-y-1.5 opacity-90">
+       <div class="font-bold">${L==='en'?'Includes:':'Включает:'} ${i?ct.perkEn:ct.perkRu}</div>
+       <div class="text-[11px] opacity-80">${L==='en'?'Valid for 12 months in Moscow, Saint Petersburg, Kazan, Minsk & Dubai.':'Действует 12 месяцев в Москве, Санкт-Петербурге, Казани, Минске и Дубае.'}</div>
+      </div>
+      <div class="text-[10px] opacity-75 pt-2 border-t border-current/15 flex justify-between"><span>QR-активация на кассе</span><span>noireblade.ru</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="grid grid-cols-4 gap-1.5 my-3">
+   ${CERT_TIERS.map(item=>`<button type="button" onclick="cv=${item.val};rHome();renderCertModal()" class="py-2 px-1 rounded-xl text-xs font-bold border transition cursor-pointer ${item.val===cv?'bg-white text-black border-white':'glass border-white/10 text-white/80 hover:text-white'}">${fmt(item.val)}</button>`).join('')}
+  </div>
+  <div class="grid grid-cols-2 gap-2 mb-2">
+   <button type="button" onclick="certFormat='digital';renderCertModal()" class="py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${certFormat==='digital'?'bg-white/15 border-white text-white':'border-white/10 text-[#9a9aa5]'}">${L==='en'?'Digital (Telegram / Email)':'Электронный (TG / Email)'}</button>
+   <button type="button" onclick="certFormat='box';renderCertModal()" class="py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${certFormat==='box'?'bg-white/15 border-white text-white':'border-white/10 text-[#9a9aa5]'}">${L==='en'?'Printed Gift Envelope':'Фирменный конверт'}</button>
+  </div>
+  <form onsubmit="event.preventDefault();$('#modbox').innerHTML=okMsg()">
+   <label class="lbl">${L==='en'?'Recipient Name':'Имя получателя'}</label><input class="fld" required>
+   <label class="lbl">${t('phone')}</label>${phoneFieldHTML('cert',true)}
+   <label class="lbl">${L==='en'?'Email or @telegram':'Email или @telegram'}</label><input class="fld" required>
+   <label class="flex items-start gap-2 text-[11px] text-[#9a9aa5] mt-3 cursor-pointer"><input type="checkbox" checked required class="mt-0.5 accent-white"><span>${t('consentText')}</span></label>
+   <div class="grid sm:grid-cols-2 gap-2 mt-4">
+    <button type="submit" class="btn pri sh w-full">${t('pay')} · ${fmt(cv)}</button>
+    <button type="button" onclick="closeMod();openBook(0,0,'${noteStr}')" class="btn w-full flex items-center justify-center gap-1.5">${ic.cal}<span>${L==='en'?'Book with Pass':'Записаться по карте'}</span></button>
+   </div>
+  </form>
+ `);
+}
+
+function openApply(n){
+ modal(`
+  <div class="flex justify-between items-center mb-2"><h3 class="text-2xl">${n}</h3><button type="button" onclick="closeMod()" aria-label="${t('close')}" class="cursor-pointer bg-transparent border-0 text-white">${ic.x}</button></div>
+  <form onsubmit="event.preventDefault();$('#modbox').innerHTML=okMsg()">
+   <label class="lbl">${t('name')}</label><input class="fld" required>
+   <label class="lbl">${t('phone')}</label>${phoneFieldHTML('app',true)}
+   <label class="lbl">${ts('city').join(' / ')}</label><select class="fld">${ts('city').map(c=>`<option>${c}</option>`).join('')}</select>
+   <label class="flex items-start gap-2 text-[11px] text-[#9a9aa5] mt-3 cursor-pointer"><input type="checkbox" checked required class="mt-0.5 accent-white"><span>${t('consentText')}</span></label>
+   <button type="submit" class="btn pri sh w-full mt-5">${t('send')}</button>
+  </form>
+ `);
+}
+
+function openDoc(type){
+ const docs={
+  privacy:{
+   ruTitle:'Политика конфиденциальности NOIRE & BLADE',
+   enTitle:'NOIRE & BLADE Privacy Policy',
+   ruBody:'1. Настоящая Политика конфиденциальности действует в отношении всей информации, которую сеть мужских парикмахерских NOIRE & BLADE (ООО «НУАР ЭНД БЛЕЙД», ИНН 7703489210) может получить о пользователе во время использования сайта noireblade.ru и сервиса онлайн-записи.\n\n2. Персональные данные (имя, номер телефона, электронная почта, выбранный филиал и мастер) используются исключительно для подтверждения записи на визит, начисления баллов программы лояльности и оформления подарочных сертификатов.\n\n3. Данные хранятся в зашифрованном виде и не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.',
+   enBody:'1. This Privacy Policy applies to all information that NOIRE & BLADE men’s barbershop network may receive about a user while using noireblade.ru and the online booking widget.\n\n2. Personal data (name, phone number, email, selected lounge and barber) is used solely to confirm appointments, credit loyalty points, and issue gift certificates.\n\n3. Data is stored securely and is never shared with third parties except as required by applicable law.'
+  },
+  pdn:{
+   ruTitle:'Согласие на обработку персональных данных',
+   enTitle:'Consent to Personal Data Processing',
+   ruBody:'Оставляя заявку на сайте noireblade.ru, пользователь свободно, своей волей и в своём интересе даёт согласие ООО «НУАР ЭНД БЛЕЙД» (Москва, Пресненская наб., 12) на обработку следующих персональных данных: фамилия, имя, контактный телефон, адрес электронной почты, аккаунт в мессенджере Telegram.\n\nОбработка включает сбор, запись, систематизацию, хранение, уточнение и удаление данных. Согласие может быть отозвано в любой момент путём направления запроса на privacy@noireblade.ru.',
+   enBody:'By submitting a form on noireblade.ru, the user consents to NOIRE & BLADE LLC processing their name, contact phone number, email address, and Telegram handle for appointment scheduling and customer support. Consent may be revoked at any time via privacy@noireblade.ru.'
+  },
+  rules:{
+   ruTitle:'Правила посещения барбершопов сети',
+   enTitle:'Lounge Visiting Rules',
+   ruBody:'1. Мы рекомендуем приходить за 5–10 минут до начала визита, чтобы выпить эспрессо и обсудить форму стрижки с мастером.\n\n2. При опоздании более чем на 15 минут администратор вправе перенести запись на ближайшее свободное окно.\n\n3. На все услуги действует 100% гарантия качества: если результат не совпадёт с вашими ожиданиями, сообщите администратору в течение 48 часов — бренд-барбер бесплатно скорректирует стрижку или мы вернём полную стоимость визита.',
+   enBody:'1. We recommend arriving 5–10 minutes prior to your appointment to enjoy complimentary espresso and consult with your barber.\n\n2. Arrivals more than 15 minutes late may be rescheduled to the next available slot.\n\n3. All services carry a 100% satisfaction guarantee: notify the administrator within 48 hours for a complimentary adjustment or full refund.'
+  }
+ };
+ const d=docs[type]||docs.privacy;
+ const i=L==='en'?1:0;
+ modal(`
+  <div class="flex justify-between items-start gap-3 mb-3">
+   <h3 class="text-xl font-bold">${i?d.enTitle:d.ruTitle}</h3>
+   <button type="button" onclick="closeMod()" aria-label="${t('close')}" class="cursor-pointer bg-transparent border-0 text-white">${ic.x}</button>
+  </div>
+  <div class="text-xs sm:text-sm text-[#c8c8d0] leading-relaxed whitespace-pre-line my-4 p-4 rounded-2xl bg-white/5 border border-white/10">${i?d.enBody:d.ruBody}</div>
+  <button type="button" class="btn pri w-full" onclick="closeMod()">${t('close')}</button>
+ `);
+}
+
+function renderFooter(){
+ $('#footSub').textContent=t('footSub');
+ $('#footAddr').textContent=t('footAddr');
+ $('#footNav1').innerHTML=`
+  <div class="text-white font-bold uppercase tracking-wider mb-2">${L==='en'?'Navigation':'Навигация'}</div>
+  <div><button type="button" onclick="go(0)" class="hover:text-white bg-transparent border-0 p-0 text-[#9a9aa5] cursor-pointer">${t('t0')}</button></div>
+  <div><button type="button" onclick="go(1)" class="hover:text-white bg-transparent border-0 p-0 text-[#9a9aa5] cursor-pointer">${t('t1')}</button></div>
+  <div><button type="button" onclick="go(2)" class="hover:text-white bg-transparent border-0 p-0 text-[#9a9aa5] cursor-pointer">${t('t2')}</button></div>
+  <div><button type="button" onclick="go(3)" class="hover:text-white bg-transparent border-0 p-0 text-[#9a9aa5] cursor-pointer">${t('t3')}</button></div>
+ `;
+ $('#footNav2').innerHTML=`
+  <div class="text-white font-bold uppercase tracking-wider mb-2">${L==='en'?'Documents':'Документы'}</div>
+  <div><a href="#cert" onclick="event.preventDefault();openCert()" class="hover:text-white underline decoration-white/30">${L==='en'?'Gift Certificates':'Подарочные сертификаты'}</a></div>
+  <div><button type="button" onclick="go(4)" class="hover:text-white bg-transparent border-0 p-0 text-[#9a9aa5] cursor-pointer">${t('t4')}</button></div>
+  <div><a href="#privacy" onclick="event.preventDefault();openDoc('privacy')" class="hover:text-white underline decoration-white/30">${L==='en'?'Privacy Policy':'Политика конфиденциальности'}</a></div>
+  <div><a href="#pdn" onclick="event.preventDefault();openDoc('pdn')" class="hover:text-white underline decoration-white/30">${L==='en'?'Personal Data Consent':'Согласие на обработку ПДн'}</a></div>
+  <div><a href="#rules" onclick="event.preventDefault();openDoc('rules')" class="hover:text-white underline decoration-white/30">${L==='en'?'Lounge Visiting Rules':'Правила посещения барбершопов'}</a></div>
+ `;
+ $('#footLegal').innerHTML=`
+  <div class="text-white font-bold uppercase tracking-wider">${L==='en'?'Legal Details':'Реквизиты'}</div>
+  <div>${L==='en'?'NOIRE & BLADE LLC':'ООО «НУАР ЭНД БЛЕЙД»'}</div>
+  <div>${L==='en'?'Tax ID (INN): 7703489210 · OGRN: 1217700451902':'ИНН 7703489210 · ОГРН 1217700451902'}</div>
+  <div class="flex gap-2 pt-1">
+   <a href="https://t.me" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border border-white/15 text-white hover:bg-white/10">Telegram</a>
+   <a href="https://vk.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border border-white/15 text-white hover:bg-white/10">VK</a>
+   <a href="https://youtube.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border border-white/15 text-white hover:bg-white/10">YouTube</a>
+  </div>
+ `;
+ $('#footBottom').innerHTML=`
+  <span>© 2018–2026 NOIRE &amp; BLADE. ${L==='en'?'All rights reserved.':'Все права защищены.'}</span>
+  <span>${L==='en'?'Information on this website does not constitute a public offer.':'Информация на сайте не является публичной офертой.'}</span>
+ `;
+}
+
+function setL(l){L=l;localStorage.setItem('nb_lang',l);applyL()}
+function applyL(){
+ document.documentElement.lang=L;
+ $('#lr').className='px-2.5 py-1 font-semibold cursor-pointer '+(L==='ru'?'bg-white text-black':'text-white');
+ $('#le').className='px-2.5 py-1 font-semibold cursor-pointer '+(L==='en'?'bg-white text-black':'text-white');
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ const tp=document.querySelector('#fabt textPath');
+ if(tp)tp.textContent=t('fab').repeat(2);
+ tabs();
+ rHome();
+ rLoy();
+ const v2=document.getElementById('v2');if(v2)v2.innerHTML=shop();
+ const v3=document.getElementById('v3');if(v3)v3.innerHTML=fr();
+ const v4=document.getElementById('v4');if(v4)v4.innerHTML=jobs();
+ renderFooter();
+ if($('#drawer').classList.contains('on'))drawer();
+ if($('#mod').classList.contains('on'))closeMod();
+}
+
+document.addEventListener('mousemove',e=>{const s=e.target.closest&&e.target.closest('.spot');if(s){const r=s.getBoundingClientRect();s.style.setProperty('--x',(e.clientX-r.left)+'px');s.style.setProperty('--y',(e.clientY-r.top)+'px')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMod();closeBook()}});
+applyL();slT=setInterval(()=>{if(view===0&&document.activeElement&&!document.activeElement.matches('input')){sl=(sl+1)%3;rHome()}},9000);
+</script>
+</body>
+</html>
